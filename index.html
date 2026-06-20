@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kush Kumar Singh — Full Stack Developer and CS Student at ANDC, Delhi University. Building AI-powered apps, real-time platforms, and developer tools." />
+  <meta name="author" content="Kush Kumar Singh" />
+  <meta property="og:title" content="Kush Kumar Singh — Full Stack Developer" />
+  <meta property="og:description" content="Self-taught full stack developer from Delhi. I build fast, ship faster." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Kush Kumar Singh — Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg-2: #0f0f1a;
+      --bg-card: #13131f;
+      --bg-card-hover: #181828;
+      --border: rgba(124, 58, 237, 0.15);
+      --border-hover: rgba(124, 58, 237, 0.45);
+      --purple: #7C3AED;
+      --purple-light: #a78bfa;
+      --purple-dim: rgba(124, 58, 237, 0.12);
+      --text: #e2e2f0;
+      --text-muted: #8888aa;
+      --text-dim: #55556a;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: rgba(124, 58, 237, 0.35); color: #fff; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #3a2060; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 0 2rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(10, 10, 15, 0.75);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: border-color var(--transition);
+    }
+    nav.scrolled { border-bottom-color: rgba(124, 58, 237, 0.15); }
+    .nav-logo { font-size: 1.05rem; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .nav-logo span { color: var(--purple-light); }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--text-muted);
+      text-decoration: none; transition: color var(--transition); position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: var(--purple);
+      border-radius: 99px; transition: width var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-muted); border-radius: 99px; transition: all var(--transition); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-nav {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: rgba(13, 13, 22, 0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; z-index: 99;
+      flex-direction: column; gap: 0.25rem; transform: translateY(-10px); opacity: 0;
+      transition: all var(--transition);
+    }
+    .mobile-nav.visible { opacity: 1; transform: translateY(0); }
+    .mobile-nav a { display: block; padding: 0.75rem 0; font-size: 1rem; font-weight: 500; color: var(--text-muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.04); transition: color var(--transition); }
+    .mobile-nav a:hover { color: var(--text); }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* LAYOUT */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 7rem 0; position: relative; }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* SECTION LABELS */
+    .section-label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 1rem; }
+    .section-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--purple); }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; color: var(--text); margin-bottom: 0.75rem; line-height: 1.2; }
+    .section-subtitle { font-size: 1rem; color: var(--text-muted); max-width: 520px; margin-bottom: 3.5rem; line-height: 1.7; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 7rem 2rem 5rem; position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124, 58, 237, 0.22) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 30% at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 60%);
+      pointer-events: none; z-index: 0;
+    }
+    #hero::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+      background-size: 60px 60px; pointer-events: none; z-index: 0;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; background: var(--purple-dim); border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 99px; font-size: 0.8rem; font-weight: 500; color: var(--purple-light); margin-bottom: 2rem; letter-spacing: 0.02em; }
+    .hero-badge .dot { width: 6px; height: 6px; background: #34d399; border-radius: 50%; animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .hero-name { font-size: clamp(2.8rem, 8vw, 5.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.0; margin-bottom: 1.25rem; background: linear-gradient(135deg, #fff 0%, #c4b5fd 60%, #7c3aed 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-tagline { font-size: clamp(0.9rem, 2vw, 1.1rem); font-weight: 500; color: var(--text-muted); margin-bottom: 0.75rem; letter-spacing: 0.01em; }
+    .hero-oneliner { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 700; color: var(--text); letter-spacing: -0.025em; margin-bottom: 1.5rem; line-height: 1.3; }
+    .hero-oneliner span { color: var(--purple-light); }
+    .hero-bio { font-size: 1rem; color: var(--text-muted); max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.8; }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all var(--transition); letter-spacing: 0.01em; position: relative; overflow: hidden; }
+    .btn-primary { background: var(--purple); color: #fff; }
+    .btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%); opacity: 0; transition: opacity var(--transition); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.45); }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-secondary { background: transparent; color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.2); color: var(--text); transform: translateY(-2px); }
+
+    .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+
+    /* PROJECTS */
+    #projects { background: var(--bg-2); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.5rem; }
+    .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; transition: all var(--transition); position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--purple), transparent); opacity: 0; transition: opacity var(--transition); }
+    .project-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(124,58,237,0.06) 0%, transparent 70%); opacity: 0; transition: opacity var(--transition); pointer-events: none; }
+    .project-card:hover { border-color: var(--border-hover); transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(124,58,237,0.1); }
+    .project-card:hover::before { opacity: 1; }
+    .project-card:hover::after { opacity: 1; }
+    .project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .project-icon { width: 42px; height: 42px; background: var(--purple-dim); border: 1px solid rgba(124,58,237,0.25); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .project-links { display: flex; gap: 0.5rem; flex-shrink: 0; }
+    .icon-link { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: var(--text-muted); text-decoration: none; transition: all var(--transition); }
+    .icon-link:hover { background: var(--purple-dim); border-color: rgba(124,58,237,0.35); color: var(--purple-light); }
+    .icon-link svg { width: 14px; height: 14px; }
+    .project-title { font-size: 1.15rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+    .project-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; flex: 1; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { display: inline-block; padding: 0.25rem 0.65rem; background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); border-radius: 99px; font-size: 0.72rem; font-weight: 500; color: var(--purple-light); letter-spacing: 0.02em; }
+    .project-card-footer { display: flex; gap: 0.6rem; flex-wrap: wrap; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    .card-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: all var(--transition); }
+    .card-btn svg { width: 13px; height: 13px; }
+    .card-btn-github { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); }
+    .card-btn-github:hover { background: rgba(255,255,255,0.08); color: var(--text); border-color: rgba(255,255,255,0.18); }
+    .card-btn-live { background: var(--purple-dim); border: 1px solid rgba(124,58,237,0.3); color: var(--purple-light); }
+    .card-btn-live:hover { background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.5); color: #c4b5fd; }
+
+    /* SKILLS */
+    #skills { background: var(--bg); }
+    .skills-wrapper { display: flex; flex-direction: column; gap: 2.5rem; }
+    .skill-group { display: flex; flex-direction: column; gap: 0.75rem; }
+    .skill-group-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+    .skill-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .skill-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500; color: var(--text); transition: all var(--transition); cursor: default; }
+    .skill-badge:hover { border-color: rgba(124,58,237,0.4); background: var(--bg-card-hover); color: var(--purple-light); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(124,58,237,0.15); }
+    .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); flex-shrink: 0; }
+
+    /* ABOUT */
+    #about { background: var(--bg-2); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 1.25rem; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; transition: all var(--transition); }
+    .stat-card:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--purple-light); letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.35rem; }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+
+    /* CONTACT */
+    #contact { background: var(--bg); text-align: center; }
+    .contact-wrapper { max-width: 580px; margin: 0 auto; }
+    .contact-email-wrap { margin-bottom: 2.5rem; }
+    .contact-email-link { display: inline-flex; align-items: center; gap: 0.6rem; font-size: clamp(0.95rem, 2.5vw, 1.35rem); font-weight: 600; color: var(--text-muted); text-decoration: none; padding: 1.2rem 2rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); transition: all var(--transition); letter-spacing: -0.01em; }
+    .contact-email-link:hover { color: var(--purple-light); border-color: var(--border-hover); background: var(--purple-dim); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(124,58,237,0.2); }
+    .contact-email-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: all var(--transition); }
+    .contact-link:hover { color: var(--text); border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); transform: translateY(-2px); }
+    .contact-link svg { width: 16px; height: 16px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 2rem; text-align: center; font-size: 0.8rem; color: var(--text-dim); }
+    footer span { color: var(--text-muted); }
+
+    .glow-purple { position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+      section { padding: 5rem 0; }
+      .projects-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 1.25rem; }
+      .container { padding: 0 1.25rem; }
+    }
+    @media (max-width: 400px) {
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Kush<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://github.com/Kush-67598" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.5rem 1.1rem;font-size:0.8rem;text-decoration:none;">GitHub &#8599;</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#projects" onclick="closeMobileNav()">Projects</a>
+    <a href="#skills" onclick="closeMobileNav()">Skills</a>
+    <a href="#about" onclick="closeMobileNav()">About</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+    <a href="https://github.com/Kush-67598" target="_blank" rel="noopener" onclick="closeMobileNav()">GitHub &#8599;</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="dot"></span>
+        Available for freelance &amp; internships
+      </div>
+      <h1 class="hero-name reveal reveal-delay-1">Kush Kumar Singh</h1>
+      <p class="hero-tagline reveal reveal-delay-2">Full Stack Developer &middot; CS Student &middot; Building with AI</p>
+      <p class="hero-oneliner reveal reveal-delay-3">I build <span>fast</span>, ship faster.</p>
+      <p class="hero-bio reveal reveal-delay-4">
+        Self-taught full stack developer from Delhi, India. I build real products &mdash; AI-powered apps, real-time platforms, and developer tools. Currently pursuing B.Sc. Physical Sciences at ANDC, Delhi University.
+      </p>
+      <div class="hero-cta reveal reveal-delay-5">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="mailto:kushsingh2666@gmail.com" class="btn btn-secondary">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="glow-purple" style="top:-100px;right:-100px;"></div>
+    <div class="container">
+      <span class="section-label reveal">Selected Work</span>
+      <h2 class="section-title reveal reveal-delay-1">Projects</h2>
+      <p class="section-subtitle reveal reveal-delay-2">Real products built and shipped. Every project solves a genuine problem.</p>
+
+      <div class="projects-grid">
+
+        <!-- VoicePrep -->
+        <div class="project-card reveal">
+          <div class="project-header">
+            <div class="project-icon">&#127897;</div>
+            <div class="project-links">
+              <a href="https://github.com/Kush-67598/VoicePrep" target="_blank" rel="noopener" class="icon-link" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+              <a href="https://voice-prep-xi.vercel.app" target="_blank" rel="noopener" class="icon-link" title="Live Demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">VoicePrep</h3>
+          <p class="project-desc">AI mock interview app. Paste a job description, get interviewed by AI, receive real-time feedback. Built with Next.js, Groq API, and the Web Speech API.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span><span class="tag">Groq</span><span class="tag">TypeScript</span><span class="tag">Vercel</span>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://github.com/Kush-67598/VoicePrep" target="_blank" rel="noopener" class="card-btn card-btn-github">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+            <a href="https://voice-prep-azure.vercel.app" target="_blank" rel="noopener" class="card-btn card-btn-live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Duelo -->
+        <div class="project-card reveal reveal-delay-1">
+          <div class="project-header">
+            <div class="project-icon">&#127918;</div>
+            <div class="project-links">
+              <a href="https://github.com/Kush-67598/Duelo" target="_blank" rel="noopener" class="icon-link" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Duelo</h3>
+          <p class="project-desc">Real-time two-player couples game hub featuring 10 games. Built with Next.js and Socket.io for seamless multiplayer, with Groq powering AI game modes.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span><span class="tag">Socket.io</span><span class="tag">Groq</span><span class="tag">Real-time</span>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://github.com/Kush-67598/Duelo" target="_blank" rel="noopener" class="card-btn card-btn-github">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+             <a href="https://us-two-ruby.vercel.app" target="_blank" rel="noopener" class="card-btn card-btn-live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Niramaya -->
+        <div class="project-card reveal reveal-delay-2">
+          <div class="project-header">
+            <div class="project-icon">&#127800;</div>
+            <div class="project-links">
+              <a href="https://github.com/Kush-67598/Niramaya" target="_blank" rel="noopener" class="icon-link" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Niramaya</h3>
+          <p class="project-desc">Women's hormonal health screening app built solo for a college hackathon. Guided symptom tracking and actionable health insights in a privacy-first interface.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Healthcare</span>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://github.com/Kush-67598/Niramaya" target="_blank" rel="noopener" class="card-btn card-btn-github">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+             <a href="https://niramaya-health.vercel.app" target="_blank" rel="noopener" class="card-btn card-btn-live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- SkillNest -->
+        <div class="project-card reveal">
+          <div class="project-header">
+            <div class="project-icon">&#128218;</div>
+            <div class="project-links">
+              <a href="https://github.com/Kush-67598/SkillNest" target="_blank" rel="noopener" class="icon-link" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">SkillNest</h3>
+          <p class="project-desc">Full-stack edtech platform with Razorpay payments, Google OAuth, Cloudinary media hosting, and AI-generated course summaries. Complete learning management system.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span><span class="tag">MongoDB</span><span class="tag">Razorpay</span><span class="tag">Cloudinary</span><span class="tag">OAuth</span>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://github.com/Kush-67598/SkillNest" target="_blank" rel="noopener" class="card-btn card-btn-github">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+             <a href="https://skillnest-delta.vercel.app" target="_blank" rel="noopener" class="card-btn card-btn-live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- VisionArc -->
+        <div class="project-card reveal reveal-delay-1">
+          <div class="project-header">
+            <div class="project-icon">&#128269;</div>
+            <div class="project-links">
+              <a href="https://github.com/Kush-67598/VisionArc" target="_blank" rel="noopener" class="icon-link" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">VisionArc</h3>
+          <p class="project-desc">Campus lost-and-found platform for college students. Post lost items, browse found ones, and connect with peers &mdash; all in one clean, searchable interface.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span><span class="tag">MongoDB</span><span class="tag">TypeScript</span>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://github.com/Kush-67598/VisionArc" target="_blank" rel="noopener" class="card-btn card-btn-github">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+             <a href="https://vision-arc-ten.vercel.app" target="_blank" rel="noopener" class="card-btn card-btn-live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Interview Question Generator -->
+        <div class="project-card reveal reveal-delay-2">
+          <div class="project-header">
+            <div class="project-icon">&#129302;</div>
+            <div class="project-links">
+              <a href="https://github.com/Kush-67598/DIGITAL_HEROES" target="_blank" rel="noopener" class="icon-link" title="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              </a>
+              <a href="https://digital-heroes-delta.vercel.app" target="_blank" rel="noopener" class="icon-link" title="Live Demo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">Interview Question Generator</h3>
+          <p class="project-desc">AI tool that generates 10 tailored technical interview questions and ideal answers from any job description. Built as a trial task for Digital Heroes.</p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span><span class="tag">Groq</span><span class="tag">TypeScript</span><span class="tag">AI</span>
+          </div>
+          <div class="project-card-footer">
+            <a href="https://github.com/Kush-67598/DIGITAL_HEROES" target="_blank" rel="noopener" class="card-btn card-btn-github">
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              GitHub
+            </a>
+            <a href="https://digital-heroes-delta.vercel.app" target="_blank" rel="noopener" class="card-btn card-btn-live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+             <a href="https://digital-heroes-delta.vercel.app" target="_blank" rel="noopener" class="card-btn card-btn-live">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <span class="section-label reveal">What I work with</span>
+      <h2 class="section-title reveal reveal-delay-1">Tech Stack</h2>
+      <p class="section-subtitle reveal reveal-delay-2">Tools I reach for daily &mdash; from frontend to infra to AI integration.</p>
+      <div class="skills-wrapper">
+        <div class="skill-group reveal">
+          <div class="skill-group-label">Languages</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><span class="skill-dot"></span>JavaScript</span>
+            <span class="skill-badge"><span class="skill-dot"></span>TypeScript</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Python</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-delay-1">
+          <div class="skill-group-label">Frontend</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><span class="skill-dot"></span>React</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Next.js</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Tailwind CSS</span>
+            <span class="skill-badge"><span class="skill-dot"></span>HTML / CSS</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-delay-2">
+          <div class="skill-group-label">Backend</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><span class="skill-dot"></span>Node.js</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Express</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Socket.io</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-delay-3">
+          <div class="skill-group-label">Database</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><span class="skill-dot"></span>MongoDB</span>
+            <span class="skill-badge"><span class="skill-dot"></span>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-delay-4">
+          <div class="skill-group-label">Tools &amp; DevOps</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><span class="skill-dot"></span>Git</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Vercel</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Docker (basic)</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Postman</span>
+          </div>
+        </div>
+        <div class="skill-group reveal reveal-delay-5">
+          <div class="skill-group-label">AI / ML</div>
+          <div class="skill-badges">
+            <span class="skill-badge"><span class="skill-dot"></span>Groq API</span>
+            <span class="skill-badge"><span class="skill-dot"></span>LLM Integration</span>
+            <span class="skill-badge"><span class="skill-dot"></span>Prompt Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="glow-purple" style="bottom:-50px;left:-50px;"></div>
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-text">
+          <span class="section-label reveal">Who I am</span>
+          <h2 class="section-title reveal reveal-delay-1">About Me</h2>
+          <div class="reveal reveal-delay-2">
+            <p>I&apos;m a <strong>second-year B.Sc. Physical Sciences</strong> student at ANDC, Delhi University &mdash; and a self-taught full stack developer. I started with YouTube tutorials and now I build and ship <strong>real products</strong>.</p>
+            <p>Currently going deep on <strong>AI/ML</strong> &mdash; studying neural networks from scratch alongside building LLM-powered tools. I believe the best way to learn is to build things that solve real problems.</p>
+            <p>When I&apos;m not coding, I&apos;m thinking about code.</p>
+          </div>
+          <div class="hero-cta reveal reveal-delay-3" style="justify-content:flex-start;margin-top:1.75rem;">
+            <a href="mailto:kushsingh2666@gmail.com" class="btn btn-primary">Get in touch</a>
+            <a href="https://github.com/Kush-67598" target="_blank" rel="noopener" class="btn btn-secondary">GitHub &#8599;</a>
+          </div>
+        </div>
+        <div class="about-stats reveal reveal-delay-2">
+          <div class="stat-card"><div class="stat-number">6+</div><div class="stat-label">Projects shipped</div></div>
+          <div class="stat-card"><div class="stat-number">3+</div><div class="stat-label">AI-powered apps</div></div>
+          <div class="stat-card"><div class="stat-number">2yr</div><div class="stat-label">Self-taught journey</div></div>
+          <div class="stat-card"><div class="stat-number">&#8734;</div><div class="stat-label">Things to learn</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <span class="section-label reveal" style="justify-content:center;">Say hello</span>
+        <h2 class="section-title reveal reveal-delay-1" style="text-align:center;">Get In Touch</h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="text-align:center;margin-left:auto;margin-right:auto;">Got a project idea, an internship offer, or just want to talk tech? I&apos;m always open to connecting.</p>
+        <div class="contact-email-wrap reveal reveal-delay-3">
+          <a href="mailto:kushsingh2666@gmail.com" class="contact-email-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            kushsingh2666@gmail.com
+          </a>
+        </div>
+        <div class="contact-links reveal reveal-delay-4">
+          <a href="https://github.com/Kush-67598" target="_blank" rel="noopener" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="mailto:kushsingh2666@gmail.com" class="contact-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email Me
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built by <span>Kush Kumar Singh</span> &middot; 2026</p>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      if (isOpen) {
+        mobileNav.style.display = 'flex';
+        requestAnimationFrame(() => mobileNav.classList.add('visible'));
+      } else {
+        mobileNav.classList.remove('visible');
+        setTimeout(() => { if (!hamburger.classList.contains('open')) mobileNav.style.display = 'none'; }, 300);
+      }
+    });
+
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('visible');
+      setTimeout(() => { mobileNav.style.display = 'none'; }, 300);
+    }
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    function updateActiveNav() {
+      const scrollY = window.scrollY;
+      let current = '';
+      sections.forEach(section => {
+        if (scrollY >= section.offsetTop - 90) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    window.addEventListener('load', () => {
+      document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 120);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 640) closeMobileNav();
+    });
+  </script>
+</body>
+</html>
